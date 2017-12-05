@@ -69,27 +69,26 @@ It should be configured with the following settings:
 
     [[inputs.system]]
 
+    [[inputs.exec]]
+    commands = ["/opt/NVMesh/nvmesh_telegraf.py"]
+    timeout = "5s"
+    data_format = "influx"
 
+Restart the Telegraf service: _systemctl restart telegraf_
 
+Check if the Grafana service is running: _sudo systemctl status grafana-server_
 
+If the service is NOT running, run/issue the following commands:<br>
+_sudo systemctl enable grafana-server_<br>
+_sudo systemctl start grafana-server_<br>
 
-Check if the Chronograf service is running:
-sudo systemctl status grafana-server
+# Initial Grafana setup and dashboard configuration
+Assuming everything is up and running you should be able to connect to and configure Grafana to show NVMesh client and target data.<br> 
+Point your web browser to:<br>
+    http://<the Grafana server IP address>:3000
 
-If the service is NOT running, run/issue the following commands:
-sudo systemctl enable grafana-server
-sudo systemctl start grafana-server
-
-Verify if the Telegraf service is running now:
-sudo systemctl status grafana-server
-
-Assuming everything is up and running you should be able to connect to and configure Grafana to show NVMesh client and target data. 
-Point your web browser to http://<the grafana server IP address>:3000
-
-Grafana configuration and dash board setup
-Login with user: admin and password: admin
-The next step is to point and connect Grafana to the InfluxDB data base instance. Configure the data source as shown in the picture below:
-
+Login with user: admin and password: admin<br>
+The next step is to point and connect Grafana to the InfluxDB data base instance. Configure the data source as shown in the picture below:<>
 
 Click <Save & Test>
 
