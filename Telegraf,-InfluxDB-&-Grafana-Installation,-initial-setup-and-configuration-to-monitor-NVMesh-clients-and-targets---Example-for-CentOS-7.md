@@ -1,0 +1,107 @@
+InfluxDB is the time series database storing the data its receiving from the Telegraf agents.<br>
+Grafana is the visualization tool being used to visualize the data stored in the InfluxDB time series database.<br> 
+
+# 1. Preparation
+Download the Telegraf and InfluxDB rpm packages here: [Influxdata Download Page](https://portal.influxdata.com/downloads)
+ <br>
+You need to install the Telegraf package on every target and client you intend to monitor.<br>
+Download the Grafana rpm packages here: [Grafana Download Page](https://grafana.com/grafana/download)<br>
+The InfluxDB and Grafana package and services only needs to be installed on one host/server which will host the InfluxDB instance and/or the Grafana service/instance. You can install all together on the same host/server or separate hosts/servers.<br>
+The NVMesh Telegraf Plugin is only needed on the NVMesh Client machines where the NVMesh Volumes will be attached to and in use. <br>
+# 2. Installation
+Change into the download folder containing the rpm packages.<br>
+Install the Telegraf package: _sudo yum localinstall telegraf-x.x.x.x86_64.rpm_ <br>
+
+Install the InfluxDB package: _sudo yum localinstall influxdb-x.x.x.x86_64.rpm_ <br>
+
+Install the Grafana package: _sudo yum localinstall grafana-x.x.x-x.x86_64.rpm_ <br>
+
+Copy the _nvmesh_telegraf.py_ file to _/opt/NVMesh/_<br>
+Make sure its executable _chmod+x /opt/NVMesh/nvmesh_telegraf.py_
+
+# 3. Verify the services and service configuration
+Check if the InfluxDB service is running: _sudo systemctl status influxdb_<br>
+
+If the service is NOT running, run/issue the following commands:<br>
+_sudo systemctl daemon-reload_<br>
+_sudo systemctl enable influxdb_<br>
+_sudo systemctl start influxdb_<br>
+
+Verify if the InfluxDB service is running now: _sudo systemctl status influxdb_
+
+
+Check if the Telegraf service is running:_sudo systemctl status telegraf_
+
+If the service is NOT running, run/issue the following commands:<br>
+_sudo systemctl enable telegraf_
+_sudo systemctl start telegraf_
+
+Verify if the Telegraf service is running now: _sudo systemctl status telegraf_
+
+The default installation should create a configuration file with System Stats as an input plugin and InfluxDB as an output plugin.
+
+Double check the configuration file at /etc/telegraf/telegraf.conf for the relevant input and output settings. 
+It should be configured with the following settings:
+
+    [agent]
+    interval = "1s"
+    precision = ""
+    
+    [[outputs.influxdb]]
+    urls = ["http://<the IP of your InfluxDB server>:8086"]
+    database = "telegraf"
+    retention_policy = ""
+    write_consistency = "any"
+    timeout = "5s"
+
+    [[inputs.cpu]]
+    percpu = true
+    totalcpu = true
+    collect_cpu_time = false
+
+    [[inputs.diskio]]
+ 
+    [[inputs.kernel]]
+ 
+    [[inputs.mem]]
+
+    [[inputs.processes]]
+
+    [[inputs.system]]
+
+
+
+
+
+Check if the Chronograf service is running:
+sudo systemctl status grafana-server
+
+If the service is NOT running, run/issue the following commands:
+sudo systemctl enable grafana-server
+sudo systemctl start grafana-server
+
+Verify if the Telegraf service is running now:
+sudo systemctl status grafana-server
+
+Assuming everything is up and running you should be able to connect to and configure Grafana to show NVMesh client and target data. 
+Point your web browser to http://<the grafana server IP address>:3000
+
+Grafana configuration and dash board setup
+Login with user: admin and password: admin
+The next step is to point and connect Grafana to the InfluxDB data base instance. Configure the data source as shown in the picture below:
+
+
+Click <Save & Test>
+
+Next is to setup and configure the NVMesh Target View, NVMesh Volume View and Client OS View dashboards.
+From the top left corner, navigate to Dashboards > Import and click on <Upload .json File> and select the NVMesh Target View Dashboard JSON file which can be found here: NVMe Target View.
+Select InfluxDB as the data source and click on <Import>.
+
+
+
+Repeat the previous step with the NVMesh Target View Dashboard JSON file which can be found here: NVMesh Volume View and the Client OS View which can be found here: Client OS View
+
+
+Further information can be found here:
+Grafana - http://docs.grafana.org/
+InfluxDB - https://docs.influxdata.com/influxdb/v1.3/introduction/getting_started/
