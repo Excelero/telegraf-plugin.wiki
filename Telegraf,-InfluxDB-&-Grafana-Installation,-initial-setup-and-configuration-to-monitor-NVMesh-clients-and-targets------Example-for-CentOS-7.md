@@ -84,23 +84,24 @@ _sudo systemctl start grafana-server_<br>
 
 # Initial Grafana setup and dashboard configuration
 Assuming everything is up and running you should be able to connect to and configure Grafana to show NVMesh client and target data.<br> 
-Point your web browser to:<br>
-    http://<the Grafana server IP address>:3000
+Point your web browser to: _http://the_Grafana_server_IP_address:3000_
 
 Login with user: admin and password: admin<br>
-The next step is to point and connect Grafana to the InfluxDB data base instance. Configure the data source as shown in the picture below:<>
+The next step is to point and connect Grafana to the InfluxDB data base instance. Configure the data source as shown in the picture below:<br>
+![](https://github.com/Excelero/telegraf-plugin/blob/master/grafana-dashboards/Screen%20Shot%202017-12-05%20at%201.50.22%20PM.png)
 
 Click <Save & Test>
 
-Next is to setup and configure the NVMesh Target View, NVMesh Volume View and Client OS View dashboards.
-From the top left corner, navigate to Dashboards > Import and click on <Upload .json File> and select the NVMesh Target View Dashboard JSON file which can be found here: NVMe Target View.
-Select InfluxDB as the data source and click on <Import>.
+Next is to install and configure the preconfigured Dashboards and Views.<br>
+From the top left corner, navigate to Dashboards > Import and click on <Upload .json File> and select the Dashboard JSON file which can be found here: [Preconfigured NVMesh Grafana Dashboards](https://github.com/Excelero/telegraf-plugin/tree/master/grafana-dashboards)<br>
+
+![](https://github.com/Excelero/telegraf-plugin/blob/master/grafana-dashboards/Screen%20Shot%202017-12-05%20at%201.58.37%20PM.png)
+
+Select InfluxDB as the data source and click on <Import>.<br>
+
+Repeat the previous step with all the Dashboard JSON files.
 
 
-
-Repeat the previous step with the NVMesh Target View Dashboard JSON file which can be found here: NVMesh Volume View and the Client OS View which can be found here: Client OS View
-
-
-Further information can be found here:
-Grafana - http://docs.grafana.org/
-InfluxDB - https://docs.influxdata.com/influxdb/v1.3/introduction/getting_started/
+Further information can be found here:<br>
+Grafana - http://docs.grafana.org/<br>
+InfluxDB - https://docs.influxdata.com/influxdb/v1.3/introduction/getting_started/<br>
